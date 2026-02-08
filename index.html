@@ -1,0 +1,212 @@
+<!DOCTYPE html>  <html lang="tr">  
+<head>  
+  <meta charset="UTF-8" />  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>  
+  <title>VIP İzleme Paneli</title>  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>  
+  <style>  
+    * {  
+      margin: 0;  
+      padding: 0;  
+      box-sizing: border-box;  
+    }  
+    body {  
+      min-height: 100vh;  
+      font-family: 'Segoe UI', system-ui, sans-serif;  
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);  
+      color: #e0e0ff;  
+      overflow-x: hidden;  
+    }  
+    .container {  
+      max-width: 480px;  
+      margin: 0 auto;  
+      padding: 20px;  
+    }  
+    header {  
+      text-align: center;  
+      padding: 30px 0 20px;  
+    }  
+    h1 {  
+      font-size: 2.1rem;  
+      background: linear-gradient(90deg, #00d4ff, #ff00aa, #00ffea);  
+      -webkit-background-clip: text;  
+      -webkit-text-fill-color: transparent;  
+      margin-bottom: 8px;  
+    }  
+    .subtitle {  
+      font-size: 1.05rem;  
+      opacity: 0.85;  
+      margin-bottom: 30px;  
+    }  
+    .card {  
+      background: rgba(20, 20, 45, 0.65);  
+      backdrop-filter: blur(10px);  
+      border: 1px solid rgba(100, 100, 255, 0.18);  
+      border-radius: 20px;  
+      padding: 35px 25px;  
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);  
+      transition: all 0.4s ease;  
+    }  
+    input {  
+      width: 100%;  
+      padding: 14px 16px;  
+      margin: 12px 0;  
+      border: 1px solid #444488;  
+      border-radius: 10px;  
+      background: rgba(40,40,80,0.4);  
+      color: white;  
+      font-size: 1.05rem;  
+      transition: border-color 0.3s;  
+    }  
+    input:focus {  
+      outline: none;  
+      border-color: #00d4ff;  
+      box-shadow: 0 0 12px rgba(0,212,255,0.35);  
+    }  
+    .btn {  
+      width: 100%;  
+      padding: 16px;  
+      margin: 20px 0 10px;  
+      font-size: 1.15rem;  
+      font-weight: bold;  
+      color: white;  
+      background: linear-gradient(90deg, #00d4ff, #7b00ff);  
+      border: none;  
+      border-radius: 12px;  
+      cursor: pointer;  
+      transition: all 0.35s;  
+      box-shadow: 0 8px 25px rgba(0, 180, 255, 0.3);  
+    }  
+    .btn:hover {  
+      transform: translateY(-3px);  
+      box-shadow: 0 15px 35px rgba(0, 180, 255, 0.5);  
+    }  
+    .btn-back {  
+      background: linear-gradient(90deg, #ff3366, #ff6b6b);  
+      margin-top: 20px;  
+      font-size: 1.1rem;  
+    }  
+    #qr-area {  
+      text-align: center;  
+      margin: 30px 0;  
+      min-height: 280px;  
+    }  
+    #qr-container {  
+      display: inline-block;  
+      background: white;  
+      padding: 16px;  
+      border-radius: 16px;  
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);  
+      transition: all 0.6s ease;  
+    }  
+    #info-after {  
+      display: none;  
+      text-align: center;  
+      padding: 40px 20px;  
+      font-size: 1.15rem;  
+      line-height: 1.6;  
+    }  
+    #device-info {  
+      margin: 30px 0;  
+      padding: 20px;  
+      background: rgba(30,30,60,0.6);  
+      border-radius: 16px;  
+      border: 1px solid #4444aa;  
+    }  
+    .label {  
+      color: #a0a0ff;  
+      font-size: 0.95rem;  
+      margin-bottom: 6px;  
+    }  
+    .value {  
+      font-size: 1.3rem;  
+      word-break: break-all;  
+      color: #00ffea;  
+    }  
+    .final-info {  
+      margin-top: 40px;  
+      font-size: 1.1rem;  
+      color: #ffcc00;  
+      font-weight: 500;  
+    }  
+    .hidden { display: none !important; }  
+  </style>  
+</head>  
+<body>  <div class="container">    <header>  
+    <h1>VIP İzleme Paneli</h1>  
+    <div class="subtitle">  
+      Bu site <strong>MEHMET DEMİREL</strong> tarafından yapılmış olup<br>  
+      sadece <strong>VIP</strong> kişilere sunulmaktadır.<br><br>  
+      VIP key almak için <a href="https://t.me/QRyetkili" style="color:#00d4ff; text-decoration:none; font-weight:bold;">@QRyetkili</a> Telegram hesabına yazabilirsiniz.  
+    </div>  
+  </header>    <div id="login-card" class="card">  
+    <input type="text" id="username" placeholder="Kullanıcı Adı" />  
+    <input type="password" id="password" placeholder="Şifre" />  
+    <button class="btn" onclick="startQR()">Giriş Yap</button>  
+  </div>    <div id="main-area" class="hidden">  <button class="btn btn-back" onclick="goBack()">← Geri</button>  
+
+<div id="qr-area">  
+  <div id="qr-container"></div>  
+</div>  
+
+<div id="info-after">  
+  <div id="device-info">  
+    <div class="label">Cihaz Adı</div>  
+    <div class="value" contenteditable="true" id="device-name">iPhone 14 Pro Max</div>  
+      
+    <div class="label" style="margin-top:20px;">IP Adresi</div>  
+    <div class="value">192.168.1.47</div>  
+  </div>  
+
+  <div class="final-info">  
+    Lütfen izlemek istediğiniz kişinin cihazına QR kodu okutunuz.  
+  </div>  
+</div>
+
+  </div>  </div>  <script>  
+  let qr = null;  
+  
+  function startQR() {  
+    const user = document.getElementById('username').value.trim();  
+    const pass = document.getElementById('password').value.trim();  
+  
+    // Basit kontrol (gerçek sistemde backend gerekir)  
+    if (!user || !pass) {  
+      alert("Kullanıcı adı ve şifre giriniz!");  
+      return;  
+    }  
+  
+    document.getElementById('login-card').classList.add('hidden');  
+    document.getElementById('main-area').classList.remove('hidden');  
+  
+    // Örnek QR içeriği (gerçekte unique token vs. olmalı)  
+    const qrContent = `VIP-SESSION-\( {Date.now()}- \){Math.random().toString(36).slice(2,10)}`;  
+  
+    const qrDiv = document.getElementById('qr-container');  
+    qrDiv.innerHTML = ""; // temizle  
+  
+    qr = new QRCode(qrDiv, {  
+      text: qrContent,  
+      width: 260,  
+      height: 260,  
+      colorDark : "#000000",  
+      colorLight : "#ffffff",  
+      correctLevel : QRCode.CorrectLevel.H  
+    });  
+  
+    // 5 saniye sonra QR kaybolsun + alan genişlesin  
+    setTimeout(() => {  
+      qrDiv.innerHTML = "";  
+      document.getElementById('qr-area').style.minHeight = "80vh";  
+      document.getElementById('info-after').style.display = "block";  
+    }, 5000);  
+  }  
+  
+  function goBack() {  
+    document.getElementById('main-area').classList.add('hidden');  
+    document.getElementById('login-card').classList.remove('hidden');  
+    document.getElementById('info-after').style.display = "none";  
+    document.getElementById('qr-area').style.minHeight = "280px";  
+  }  
+</script>  </body>  
+</html>
